@@ -1,0 +1,120 @@
+@import "../Cart/Cart.css";
+
+.place-order{
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 50px;
+    margin-top: 80px;
+}
+.place-order-left{
+    width: 100%;
+    max-width: max(30%,500px);
+}
+.place-order-left .title{
+    font-size: 30px;
+    font-weight: 600;
+    margin-bottom: 40px;
+}
+.place-order-left .field{
+    width: 100%;
+    margin-bottom: 15px;
+}
+.place-order-left input{
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #c5c5c5;
+    border-radius: 4px;
+    outline-color: tomato;
+}
+.place-order-left input.invalid{
+    border-color: #d0342c;
+}
+.field-error{
+    display: block;
+    font-size: 12px;
+    color: #d0342c;
+    margin-top: 4px;
+}
+.place-order-left .multi-fields{
+    display: flex;
+    gap: 10px;
+}
+.place-order-right{
+    width: 100%;
+    max-width: max(40%,500px);
+}
+.place-order .cart-total button{
+    margin-top: 10px;
+}
+.payment-methods{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.payment-title{
+    font-weight: 500;
+    color: #333;
+}
+.payment-methods label{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #c5c5c5;
+    border-radius: 4px;
+    padding: 10px 14px;
+    cursor: pointer;
+    color: #555;
+}
+.payment-methods label.selected{
+    border-color: tomato;
+    background: #fff2ef;
+}
+.payment-methods input{
+    accent-color: tomato;
+}
+.order-success{
+    margin: 80px auto 0;
+    max-width: 520px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    color: #555;
+    animation: fadeIn 0.6s;
+}
+.order-success img{
+    width: 70px;
+}
+.order-success h2{
+    color: #222;
+    font-size: 30px;
+}
+.order-success-actions{
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+.order-success button{
+    border: none;
+    background: tomato;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 50px;
+    cursor: pointer;
+}
+.order-success button.secondary{
+    background: white;
+    color: tomato;
+    border: 1px solid tomato;
+}
+@media (max-width:750px){
+    .place-order{
+        flex-direction: column;
+    }
+    .place-order-left,
+    .place-order-right{
+        max-width: 100%;
+    }
+}

@@ -10,7 +10,7 @@
 }
 .explore-text{
     max-width: 60%;
-    columns: #808080;
+    color: #808080;
 }
 .explore-list{
     display: flex;
@@ -18,7 +18,7 @@
     gap: 30px;
     align-items: center;
     margin: 20px 0px;
-    overflow: scroll;
+    overflow-x: auto;
 }
 .explore-list::-webkit-scrollbar{
     display: none;
@@ -37,7 +37,7 @@
     cursor: pointer;
 }
 .explore-menu hr{
-    margin: 10px 20px;
+    margin: 10px 0px;
     height: 2px;
     background-color: #e2e2e2;
     border: none;
@@ -45,4 +45,10 @@
 .explore-menu-list-item .active{
     border: 6px solid rgb(65, 77, 247);
     padding: 2px;
+}
+.explore-menu-list-item{
+    text-align: center;
+}
+@media (max-width:1050px){
+    .explore-text{ max-width: 100%; font-size: 14px; }
 }

@@ -12,3 +12,19 @@
     gap: 30px;
     row-gap: 50px;
 }
+.food-display-empty{
+    margin: 40px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 15px;
+    color: #676767;
+}
+.food-display-empty button{
+    border: none;
+    background: tomato;
+    color: white;
+    padding: 10px 22px;
+    border-radius: 50px;
+    cursor: pointer;
+}

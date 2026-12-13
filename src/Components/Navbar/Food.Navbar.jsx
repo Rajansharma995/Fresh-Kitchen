@@ -1,29 +1,91 @@
-import React, { useState } from 'react';
-import'./Food.Navbar.css';
+import React, { useContext, useEffect, useRef, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import './Food.Navbar.css';
 import { foodAssets } from '../../assets/Food/food.assets';
+import { StoreContext } from '../../Context/StoreContext';
 
-const Navbar = () => {
+const Navbar = ({ setShowLogin }) => {
+  const [menu, setMenu] = useState("home");
+  const [showSearch, setShowSearch] = useState(false);
+  const [showDropdown, setShowDropdown] = useState(false);
+  const { getTotalCartItems, searchTerm, setSearchTerm, user, setUser } = useContext(StoreContext);
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const searchRef = useRef(null);
+  const cartCount = getTotalCartItems();
 
-  const [menu,setMenu] = useState("menu");
+  useEffect(() => {
+    if (showSearch) searchRef.current?.focus();
+  }, [showSearch]);
+
+  const handleSearch = (e) => {
+    setSearchTerm(e.target.value);
+    if (pathname !== '/') navigate('/#food-display');
+  };
+
+  const logout = () => {
+    setUser(null);
+    setShowDropdown(false);
+    navigate('/');
+  };
+
   return (
     <div className='navbar'>
-        <img src={foodAssets.logo} alt="" className='logo'/>
-        <ul className='navbar-menu'>
-          <li onClick={()=>setMenu('home')} className={menu === "home"? "active" :""}>Home</li>
-          <li onClick={()=>setMenu('menu')} className={menu === "menu"?"active":""}>Menu</li>
-          <li onClick={()=>setMenu('mobile-app')} className={menu === "mobile-app"?"active":""}>Mobile-App</li>
-          <li onClick={()=>setMenu('contact-us')} className={menu === "contact-us"?"active":""}>Contact Us</li>
-        </ul>
-        <div className="navbar-right">
-          <img src={foodAssets.search_icon} alt="" className='search icon'/>
-          <div className="navbar-search_icon">
-            <img src={foodAssets.basket_icon} alt="" />
-            <div className="dot"></div>
-          </div>
-          <button>Sign In</button>
+      <Link to='/' onClick={() => setMenu('home')}>
+        <img src={foodAssets.logo} alt="Fresh Kitchen" className='logo' />
+      </Link>
+      <ul className='navbar-menu'>
+        <Link to='/' onClick={() => setMenu('home')} className={menu === "home" ? "active" : ""}>Home</Link>
+        <Link to='/#explore-menu' onClick={() => setMenu('menu')} className={menu === "menu" ? "active" : ""}>Menu</Link>
+        <Link to='/#app-download' onClick={() => setMenu('mobile-app')} className={menu === "mobile-app" ? "active" : ""}>Mobile-App</Link>
+        <a href='#footer' onClick={() => setMenu('contact-us')} className={menu === "contact-us" ? "active" : ""}>Contact Us</a>
+      </ul>
+      <div className="navbar-right">
+        <div className={`navbar-search ${showSearch ? 'open' : ''}`}>
+          {showSearch && (
+            <input
+              ref={searchRef}
+              type="text"
+              placeholder="Search dishes..."
+              value={searchTerm}
+              onChange={handleSearch}
+              onBlur={() => !searchTerm && setShowSearch(false)}
+            />
+          )}
+          <img
+            src={foodAssets.search_icon}
+            alt="Search"
+            className='search-icon'
+            onClick={() => setShowSearch((prev) => !prev)}
+          />
         </div>
+        <div className="navbar-search_icon">
+          <Link to='/cart' aria-label="Cart"><img src={foodAssets.basket_icon} alt="Cart" /></Link>
+          {cartCount > 0 && <div className="dot">{cartCount}</div>}
+        </div>
+        {!user ? (
+          <button onClick={() => setShowLogin(true)}>Sign In</button>
+        ) : (
+          <div className='navbar-profile' onMouseLeave={() => setShowDropdown(false)}>
+            <img src={foodAssets.profile_icon} alt="Profile" onClick={() => setShowDropdown((prev) => !prev)} onMouseEnter={() => setShowDropdown(true)} />
+            {showDropdown && (
+              <ul className="nav-profile-dropdown">
+                <li className='dropdown-name'>Hi, {user.name.split(' ')[0]}</li>
+                <hr />
+                <li onClick={() => { setShowDropdown(false); navigate('/myorders'); }}>
+                  <img src={foodAssets.bag_icon} alt="" /><p>Orders</p>
+                </li>
+                <hr />
+                <li onClick={logout}>
+                  <img src={foodAssets.logout_icon} alt="" /><p>Logout</p>
+                </li>
+              </ul>
+            )}
+          </div>
+        )}
+      </div>
     </div>
-  )
-}
+  );
+};
 
 export default Navbar;
