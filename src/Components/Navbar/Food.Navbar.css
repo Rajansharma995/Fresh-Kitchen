@@ -137,3 +137,8 @@
     .navbar-menu{ display: none; }
     .navbar-search input{ width: 130px; }
 }
+.dropdown-admin-icon{
+    width: 20px;
+    text-align: center;
+    font-size: 18px;
+}

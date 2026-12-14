@@ -1,3 +1,6 @@
+// Shared by the browser (to preview totals) and the server (to charge the real amount).
+export const DELIVERY_FEE = 2;
+
 // Demo promo codes. Each returns the discount for a given subtotal.
 export const PROMO_CODES = {
   FRESH10: { label: "10% off", discount: (subtotal) => Math.round(subtotal * 0.1 * 100) / 100 },
@@ -9,4 +12,4 @@ export const getDiscount = (code, subtotal) => {
   return promo ? promo.discount(subtotal) : 0;
 };
 
-export const money = (n) => `$${n.toFixed(2)}`;
+export const money = (n) => `$${Number(n).toFixed(2)}`;

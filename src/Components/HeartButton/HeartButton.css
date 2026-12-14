@@ -1,0 +1,24 @@
+.heart-button{
+    display: grid;
+    place-items: center;
+    padding: 7px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    transition: transform 0.15s;
+}
+.heart-button:hover{
+    transform: scale(1.1);
+}
+.heart-button path{
+    fill: none;
+    stroke: #49557e;
+    stroke-width: 2;
+    transition: fill 0.2s, stroke 0.2s;
+}
+.heart-button.active path{
+    fill: tomato;
+    stroke: tomato;
+}

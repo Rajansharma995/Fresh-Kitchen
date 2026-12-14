@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import Navbar from './Components/Navbar/Food.Navbar';
 import Footer from './Components/Footer/Footer';
@@ -7,10 +7,14 @@ import Home from './Pages/Home/Home';
 import Cart from './Pages/Cart/Cart';
 import PlaceOrder from './Pages/PlaceOrder/PlaceOrder';
 import MyOrders from './Pages/MyOrders/MyOrders';
+import FoodDetail from './Pages/FoodDetail/FoodDetail';
+import Favorites from './Pages/Favorites/Favorites';
+import Admin from './Pages/Admin/Admin';
 import NotFound from './Pages/NotFound/NotFound';
+import { useStore } from './Context/useStore';
 
 const App = () => {
-  const [showLogin, setShowLogin] = useState(false);
+  const { showLogin } = useStore();
   const { pathname, hash } = useLocation();
 
   // Scroll to the top on page change, or to a section when the link has a #hash
@@ -27,14 +31,17 @@ const App = () => {
 
   return (
     <>
-      {showLogin && <LoginPopup setShowLogin={setShowLogin} />}
+      {showLogin && <LoginPopup />}
       <div className='app'>
-        <Navbar setShowLogin={setShowLogin} />
+        <Navbar />
         <Routes>
           <Route path='/' element={<Home />} />
+          <Route path='/food/:id' element={<FoodDetail />} />
           <Route path='/cart' element={<Cart />} />
-          <Route path='/order' element={<PlaceOrder setShowLogin={setShowLogin} />} />
+          <Route path='/order' element={<PlaceOrder />} />
           <Route path='/myorders' element={<MyOrders />} />
+          <Route path='/favorites' element={<Favorites />} />
+          <Route path='/admin' element={<Admin />} />
           <Route path='*' element={<NotFound />} />
         </Routes>
       </div>

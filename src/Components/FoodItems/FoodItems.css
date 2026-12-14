@@ -66,4 +66,36 @@
 .food-item-counter p{
     min-width: 14px;
     text-align: center;
+}.food-item-heart{
+    position: absolute;
+    top: 12px;
+    right: 12px;
+}
+.food-item-name-rating a:hover p{
+    color: tomato;
+}
+.food-item-skeleton{
+    border-radius: 15px;
+    box-shadow: 0px 0px 10px #00000015;
+    overflow: hidden;
+}
+.skeleton-block{
+    background: linear-gradient(90deg, #eee 25%, #f6f6f6 37%, #eee 63%);
+    background-size: 400% 100%;
+    animation: shimmer 1.4s ease infinite;
+    border-radius: 6px;
+}
+.food-item-skeleton .skeleton-img{
+    aspect-ratio: 1 / 1;
+    border-radius: 0;
+}
+.food-item-skeleton .skeleton-lines{
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+@keyframes shimmer{
+    0%{ background-position: 100% 50%; }
+    100%{ background-position: 0 50%; }
 }

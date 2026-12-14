@@ -1,0 +1,107 @@
+@import "../../Components/FoodDisplay/FoodDisplay.css";
+
+.food-detail{
+    margin: 40px 0;
+    animation: fadeIn 0.5s;
+}
+.food-detail-back{
+    color: #49557e;
+    font-size: 15px;
+}
+.food-detail-back:hover{
+    color: tomato;
+}
+.food-detail-message{
+    margin: 40px 0 16px;
+    color: #676767;
+}
+.food-detail-main{
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+.food-detail-image{
+    position: relative;
+}
+.food-detail-image img{
+    width: 100%;
+    max-width: 520px;
+    border-radius: 16px;
+    display: block;
+}
+.food-detail-heart{
+    position: absolute;
+    top: 16px;
+    left: 16px;
+}
+.food-detail-info{
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 16px;
+}
+.food-detail-category{
+    background: #fff2ef;
+    color: tomato;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 500;
+}
+.food-detail-info h1{
+    font-size: max(3vw, 30px);
+    color: #262626;
+}
+.food-detail-price{
+    color: tomato;
+    font-size: 28px;
+    font-weight: 600;
+}
+.food-detail-desc{
+    color: #555;
+    font-size: 17px;
+    line-height: 1.6;
+}
+.food-detail-add{
+    border: none;
+    background: tomato;
+    color: white;
+    padding: 14px 40px;
+    border-radius: 50px;
+    font-size: 16px;
+    cursor: pointer;
+}
+.food-detail-qty{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+.food-detail-qty button{
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid tomato;
+    background: white;
+    color: tomato;
+    font-size: 20px;
+    cursor: pointer;
+}
+.food-detail-cart-link{
+    color: tomato;
+    font-weight: 500;
+}
+.food-detail-related{
+    margin-top: 70px;
+}
+.food-detail-related h2{
+    font-size: 24px;
+}
+@media (max-width:750px){
+    .food-detail-main{
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+}

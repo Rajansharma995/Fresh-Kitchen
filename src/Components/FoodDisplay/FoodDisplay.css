@@ -28,3 +28,25 @@
     border-radius: 50px;
     cursor: pointer;
 }
+.food-display-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.food-display-sort{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #49557e;
+    font-size: 15px;
+}
+.food-display-sort select{
+    padding: 8px 12px;
+    border: 1px solid #c8c8c8;
+    border-radius: 6px;
+    background: white;
+    font-size: 14px;
+    cursor: pointer;
+}

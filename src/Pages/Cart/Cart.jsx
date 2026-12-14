@@ -1,18 +1,18 @@
 import React, { useContext, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import "./Cart.css";
-import { StoreContext, DELIVERY_FEE } from '../../Context/StoreContext';
+import { StoreContext } from '../../Context/StoreContext';
 import { foodAssets } from '../../assets/Food/food.assets';
-import { PROMO_CODES, getDiscount, money } from '../../utils/promo';
+import { DELIVERY_FEE, PROMO_CODES, getDiscount, money } from '../../utils/promo';
 
 const Cart = () => {
-  const { cartItems, food_list, addToCart, removeFromCart, deleteFromCart, getTotalCartAmount } = useContext(StoreContext);
+  const { cartItems, foods, foodsStatus, addToCart, removeFromCart, deleteFromCart, getTotalCartAmount } = useContext(StoreContext);
   const navigate = useNavigate();
   const [promoInput, setPromoInput] = useState("");
   const [promo, setPromo] = useState("");
   const [promoMsg, setPromoMsg] = useState("");
 
-  const itemsInCart = food_list.filter((item) => cartItems[item._id] > 0);
+  const itemsInCart = foods.filter((item) => cartItems[item.id] > 0);
   const subtotal = getTotalCartAmount();
   const discount = getDiscount(promo, subtotal);
   const delivery = subtotal === 0 ? 0 : DELIVERY_FEE;
@@ -29,6 +29,10 @@ const Cart = () => {
       setPromoMsg("That promo code isn't valid.");
     }
   };
+
+  if (foodsStatus === 'loading' && Object.keys(cartItems).length > 0) {
+    return <div className='cart cart-empty'><p>Loading your cart...</p></div>;
+  }
 
   if (itemsInCart.length === 0) {
     return (
@@ -55,18 +59,18 @@ const Cart = () => {
         <br />
         <hr />
         {itemsInCart.map((item) => (
-          <div key={item._id}>
+          <div key={item.id}>
             <div className="cart-items-title cart-items-item">
-              <img src={item.image} alt={item.name} />
-              <p>{item.name}</p>
+              <Link to={`/food/${item.id}`}><img src={item.image} alt={item.name} /></Link>
+              <Link to={`/food/${item.id}`}><p>{item.name}</p></Link>
               <p>{money(item.price)}</p>
               <div className='cart-qty'>
-                <button onClick={() => removeFromCart(item._id)} aria-label="Remove one">−</button>
-                <span>{cartItems[item._id]}</span>
-                <button onClick={() => addToCart(item._id)} aria-label="Add one">+</button>
+                <button onClick={() => removeFromCart(item.id)} aria-label="Remove one">−</button>
+                <span>{cartItems[item.id]}</span>
+                <button onClick={() => addToCart(item.id)} aria-label="Add one">+</button>
               </div>
-              <p>{money(item.price * cartItems[item._id])}</p>
-              <p className='cross' onClick={() => deleteFromCart(item._id)} title="Remove item">×</p>
+              <p>{money(item.price * cartItems[item.id])}</p>
+              <p className='cross' onClick={() => deleteFromCart(item.id)} title="Remove item">×</p>
             </div>
             <hr />
           </div>

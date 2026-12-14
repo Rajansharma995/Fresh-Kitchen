@@ -1,0 +1,243 @@
+@import "../MyOrders/MyOrders.css";
+@import "../../Components/LoginPopup/LoginPopup.css";
+
+.admin{
+    margin: 50px 0;
+}
+.admin h2{
+    font-size: 28px;
+}
+.admin-muted{
+    color: #676767;
+    margin-top: 20px;
+}
+.admin-muted.small{
+    font-size: 12px;
+    margin-top: 4px;
+}
+.admin-error{
+    color: #d0342c;
+    margin-top: 16px;
+}
+.admin-tabs{
+    display: flex;
+    gap: 6px;
+    margin: 24px 0;
+    border-bottom: 1px solid #e2e2e2;
+}
+.admin-tabs button{
+    border: none;
+    background: none;
+    padding: 10px 18px;
+    font-size: 16px;
+    color: #49557e;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -1px;
+}
+.admin-tabs button.active{
+    color: tomato;
+    border-bottom-color: tomato;
+    font-weight: 500;
+}
+.admin-stats{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+.admin-stat{
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 10px #00000010;
+}
+.admin-stat-label{
+    color: #676767;
+    font-size: 14px;
+}
+.admin-stat-value{
+    font-size: 30px;
+    font-weight: 600;
+    color: #262626;
+    margin: 6px 0;
+}
+.admin-stat-note{
+    font-size: 12px;
+    color: #9a9a9a;
+    margin-bottom: 6px;
+}
+.admin-toolbar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+.admin-toolbar .admin-muted{
+    margin-top: 0;
+}
+.admin-toolbar label{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #49557e;
+}
+.admin-toolbar select,
+.status-select{
+    padding: 7px 10px;
+    border: 1px solid #c8c8c8;
+    border-radius: 6px;
+    background: white;
+    cursor: pointer;
+}
+.admin-orders,
+.admin-dishes{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.admin-order{
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 16px 20px;
+    border: 1px solid #e2e2e2;
+    border-radius: 8px;
+}
+.admin-order-title{
+    font-weight: 600;
+    color: #262626;
+}
+.admin-order-items{
+    margin-top: 8px;
+    font-size: 14px;
+}
+.admin-order-side{
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    gap: 6px;
+    flex-shrink: 0;
+}
+.admin-order-amount{
+    font-size: 18px;
+    font-weight: 600;
+}
+.status-select.status-food{ border-color: #e6a700; }
+.status-select.status-out{ border-color: #2b7de9; }
+.status-select.status-delivered{ border-color: #1f8a4c; }
+.status-select.status-cancelled{ border-color: #d0342c; }
+.admin-primary,
+.admin-dish-form button[type='submit']{
+    border: none;
+    background: tomato;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+.admin-dish{
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 14px;
+    border: 1px solid #e2e2e2;
+    border-radius: 8px;
+}
+.admin-dish img{
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+.admin-dish.hidden-dish{
+    opacity: 0.55;
+}
+.admin-dish-actions{
+    display: flex;
+    gap: 8px;
+}
+.admin-dish-actions button,
+.admin-dish-form button.secondary{
+    border: 1px solid #c8c8c8;
+    background: white;
+    padding: 7px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.admin-dish-actions button.danger{
+    color: #d0342c;
+    border-color: #f0b4b0;
+}
+.admin-dish-form{
+    place-self: center;
+    width: min(520px, 92vw);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: white;
+    border-radius: 10px;
+    padding: 26px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    animation: fadeIn 0.3s;
+}
+.admin-dish-form label{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    color: #49557e;
+    flex: 1;
+}
+.admin-dish-form input,
+.admin-dish-form textarea,
+.admin-dish-form select{
+    padding: 9px 10px;
+    border: 1px solid #c9c9c9;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 14px;
+}
+.admin-form-row{
+    display: flex;
+    gap: 12px;
+}
+.admin-image-preview{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.admin-image-preview img{
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #f3f3f3;
+}
+.admin-dish-form label.admin-checkbox{
+    flex-direction: row;
+    align-items: center;
+}
+.admin-form-actions{
+    display: flex;
+    justify-content: end;
+    gap: 10px;
+}
+@media (max-width:750px){
+    .admin-order{
+        flex-direction: column;
+    }
+    .admin-order-side{
+        align-items: start;
+    }
+    .admin-dish{
+        grid-template-columns: 48px 1fr;
+    }
+    .admin-dish-actions{
+        grid-column: 1 / -1;
+    }
+}
