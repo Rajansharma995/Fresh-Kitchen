@@ -69,3 +69,7 @@
     font-weight: 500;
     cursor: pointer;
 }
+.login-popup-container button:disabled{
+    opacity: 0.7;
+    cursor: wait;
+}

@@ -1,9 +1,9 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import "./PlaceOrder.css";
-import { StoreContext, DELIVERY_FEE } from '../../Context/StoreContext';
+import { StoreContext } from '../../Context/StoreContext';
 import { foodAssets } from '../../assets/Food/food.assets';
-import { getDiscount, money } from '../../utils/promo';
+import { DELIVERY_FEE, getDiscount, money } from '../../utils/promo';
 
 const emptyForm = {
   firstName: "", lastName: "", email: "", street: "",
@@ -21,14 +21,16 @@ const validate = (data) => {
   return errors;
 };
 
-const PlaceOrder = ({ setShowLogin }) => {
-  const { getTotalCartAmount, getTotalCartItems, placeOrder, user } = useContext(StoreContext);
+const PlaceOrder = () => {
+  const { getTotalCartAmount, getTotalCartItems, placeOrder, user, setShowLogin, showToast, loadFoods } = useContext(StoreContext);
   const location = useLocation();
   const promo = location.state?.promo || "";
   const [data, setData] = useState(emptyForm);
   const [errors, setErrors] = useState({});
   const [payment, setPayment] = useState("cod");
   const [placedOrder, setPlacedOrder] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [serverError, setServerError] = useState("");
 
   // Prefill name and email from the signed-in user
   useEffect(() => {
@@ -70,8 +72,9 @@ const PlaceOrder = ({ setShowLogin }) => {
     if (errors[name]) setErrors((prev) => ({ ...prev, [name]: undefined }));
   };
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
+    setServerError("");
     if (!user) {
       setShowLogin(true);
       return;
@@ -79,8 +82,23 @@ const PlaceOrder = ({ setShowLogin }) => {
     const found = validate(data);
     setErrors(found);
     if (Object.keys(found).length) return;
-    const order = placeOrder({ ...data, payment: payment === "cod" ? "Cash on delivery" : "Card on delivery", userEmail: user.email }, discount);
-    setPlacedOrder(order);
+    setSubmitting(true);
+    try {
+      // The server re-checks everything and works out the real total
+      const order = await placeOrder({
+        address: data,
+        paymentMethod: payment === "cod" ? "Cash on delivery" : "Card on delivery",
+        promoCode: promo,
+      });
+      setPlacedOrder(order);
+      showToast(`Order #${order.id} placed!`);
+    } catch (err) {
+      setServerError(err.message);
+      if (err.status === 409) loadFoods(); // menu changed: refresh it so the cart updates
+      if (err.status === 401) setShowLogin(true);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const field = (name, placeholder, type = "text") => (
@@ -149,7 +167,10 @@ const PlaceOrder = ({ setShowLogin }) => {
               Card on delivery
             </label>
           </div>
-          <button type='submit'>{user ? "PLACE ORDER" : "SIGN IN TO PLACE ORDER"}</button>
+          {serverError && <p className='place-order-error' role="alert">{serverError}</p>}
+          <button type='submit' disabled={submitting}>
+            {submitting ? "PLACING ORDER..." : user ? "PLACE ORDER" : "SIGN IN TO PLACE ORDER"}
+          </button>
         </div>
       </div>
     </form>

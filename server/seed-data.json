@@ -1,0 +1,226 @@
+[
+  {
+    "name": "Greek salad",
+    "image": "/food/food_1.png",
+    "price": 12,
+    "description": "Crisp cucumber, tomato, red onion and olives with creamy feta and oregano dressing.",
+    "category": "Salad"
+  },
+  {
+    "name": "Veg salad",
+    "image": "/food/food_2.png",
+    "price": 18,
+    "description": "A colourful mix of fresh garden vegetables tossed in a light lemon vinaigrette.",
+    "category": "Salad"
+  },
+  {
+    "name": "Clover Salad",
+    "image": "/food/food_3.png",
+    "price": 16,
+    "description": "Leafy greens, sprouts and toasted seeds with a tangy herb dressing.",
+    "category": "Salad"
+  },
+  {
+    "name": "Chicken Salad",
+    "image": "/food/food_4.png",
+    "price": 24,
+    "description": "Grilled chicken breast on mixed leaves with cherry tomatoes and honey-mustard dressing.",
+    "category": "Salad"
+  },
+  {
+    "name": "Lasagna Rolls",
+    "image": "/food/food_5.png",
+    "price": 14,
+    "description": "Pasta sheets rolled with ricotta, spinach and rich tomato sauce, baked until golden.",
+    "category": "Rolls"
+  },
+  {
+    "name": "Peri Peri Rolls",
+    "image": "/food/food_6.png",
+    "price": 12,
+    "description": "Spicy peri peri chicken wrapped with crunchy slaw and garlic mayo.",
+    "category": "Rolls"
+  },
+  {
+    "name": "Chicken Rolls",
+    "image": "/food/food_7.png",
+    "price": 20,
+    "description": "Tender marinated chicken, fresh salad and mint yoghurt in a soft wrap.",
+    "category": "Rolls"
+  },
+  {
+    "name": "Veg Rolls",
+    "image": "/food/food_8.png",
+    "price": 15,
+    "description": "Seasonal vegetables and paneer with tangy chutney, rolled in a warm flatbread.",
+    "category": "Rolls"
+  },
+  {
+    "name": "Ripple Ice Cream",
+    "image": "/food/food_9.png",
+    "price": 14,
+    "description": "Creamy vanilla ice cream swirled with ribbons of chocolate sauce.",
+    "category": "Desserts"
+  },
+  {
+    "name": "Fruit Ice Cream",
+    "image": "/food/food_10.png",
+    "price": 22,
+    "description": "Real fruit pieces folded through smooth, fresh ice cream.",
+    "category": "Desserts"
+  },
+  {
+    "name": "Jar Ice Cream",
+    "image": "/food/food_11.png",
+    "price": 10,
+    "description": "Layers of ice cream, crumble and sauce served in a handy jar.",
+    "category": "Desserts"
+  },
+  {
+    "name": "Vanilla Ice Cream",
+    "image": "/food/food_12.png",
+    "price": 12,
+    "description": "Classic vanilla bean ice cream: simple, creamy and smooth.",
+    "category": "Desserts"
+  },
+  {
+    "name": "Chicken Sandwich",
+    "image": "/food/food_13.png",
+    "price": 12,
+    "description": "Grilled chicken, lettuce, tomato and mayo on toasted bread.",
+    "category": "Sandwich"
+  },
+  {
+    "name": "Vegan Sandwich",
+    "image": "/food/food_14.png",
+    "price": 18,
+    "description": "Hummus, avocado, roasted vegetables and greens on wholegrain bread.",
+    "category": "Sandwich"
+  },
+  {
+    "name": "Grilled Sandwich",
+    "image": "/food/food_15.png",
+    "price": 16,
+    "description": "Toasted sandwich with melted cheese, tomato and fresh herbs.",
+    "category": "Sandwich"
+  },
+  {
+    "name": "Bread Sandwich",
+    "image": "/food/food_16.png",
+    "price": 24,
+    "description": "A hearty triple-layer sandwich packed with vegetables and cheese.",
+    "category": "Sandwich"
+  },
+  {
+    "name": "Cup Cake",
+    "image": "/food/food_17.png",
+    "price": 14,
+    "description": "Soft vanilla cupcake topped with fluffy buttercream.",
+    "category": "Cake"
+  },
+  {
+    "name": "Vegan Cake",
+    "image": "/food/food_18.png",
+    "price": 12,
+    "description": "Moist chocolate cake made without eggs or dairy.",
+    "category": "Cake"
+  },
+  {
+    "name": "Butterscotch Cake",
+    "image": "/food/food_19.png",
+    "price": 20,
+    "description": "Light sponge layered with butterscotch cream and caramel crunch.",
+    "category": "Cake"
+  },
+  {
+    "name": "Sliced Cake",
+    "image": "/food/food_20.png",
+    "price": 15,
+    "description": "Generous slices of our house cake of the day.",
+    "category": "Cake"
+  },
+  {
+    "name": "Garlic Mushroom",
+    "image": "/food/food_21.png",
+    "price": 14,
+    "description": "Mushrooms sautéed in garlic butter with parsley and a squeeze of lemon.",
+    "category": "Pure Veg"
+  },
+  {
+    "name": "Fried Cauliflower",
+    "image": "/food/food_22.png",
+    "price": 22,
+    "description": "Crispy battered cauliflower florets tossed in a sweet-and-spicy glaze.",
+    "category": "Pure Veg"
+  },
+  {
+    "name": "Mix Veg Pulao",
+    "image": "/food/food_23.png",
+    "price": 10,
+    "description": "Fragrant basmati rice cooked with mixed vegetables and whole spices.",
+    "category": "Pure Veg"
+  },
+  {
+    "name": "Rice Zucchini",
+    "image": "/food/food_24.png",
+    "price": 12,
+    "description": "Zucchini and herbed rice baked together with a cheesy crust.",
+    "category": "Pure Veg"
+  },
+  {
+    "name": "Cheese Pasta",
+    "image": "/food/food_25.png",
+    "price": 12,
+    "description": "Pasta in a rich, velvety three-cheese sauce.",
+    "category": "Pasta"
+  },
+  {
+    "name": "Tomato Pasta",
+    "image": "/food/food_26.png",
+    "price": 18,
+    "description": "Pasta tossed in slow-cooked tomato and basil sauce.",
+    "category": "Pasta"
+  },
+  {
+    "name": "Creamy Pasta",
+    "image": "/food/food_27.png",
+    "price": 16,
+    "description": "Pasta in a light garlic cream sauce with parmesan.",
+    "category": "Pasta"
+  },
+  {
+    "name": "Chicken Pasta",
+    "image": "/food/food_28.png",
+    "price": 24,
+    "description": "Pasta with grilled chicken, spinach and sun-dried tomato cream.",
+    "category": "Pasta"
+  },
+  {
+    "name": "Butter Noodles",
+    "image": "/food/food_29.png",
+    "price": 14,
+    "description": "Wok-tossed noodles with butter, garlic and spring onion.",
+    "category": "Noodles"
+  },
+  {
+    "name": "Veg Noodles",
+    "image": "/food/food_30.png",
+    "price": 12,
+    "description": "Stir-fried noodles with crunchy vegetables and soy sauce.",
+    "category": "Noodles"
+  },
+  {
+    "name": "Somen Noodles",
+    "image": "/food/food_31.png",
+    "price": 20,
+    "description": "Thin Japanese wheat noodles served with a light, savoury broth.",
+    "category": "Noodles"
+  },
+  {
+    "name": "Cooked Noodles",
+    "image": "/food/food_32.png",
+    "price": 15,
+    "description": "Classic stir-fried noodles with egg, vegetables and house sauce.",
+    "category": "Noodles"
+  }
+]

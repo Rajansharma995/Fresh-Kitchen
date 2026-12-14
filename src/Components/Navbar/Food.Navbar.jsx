@@ -3,12 +3,13 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import './Food.Navbar.css';
 import { foodAssets } from '../../assets/Food/food.assets';
 import { StoreContext } from '../../Context/StoreContext';
+import HeartIcon from './HeartIcon';
 
-const Navbar = ({ setShowLogin }) => {
+const Navbar = () => {
   const [menu, setMenu] = useState("home");
   const [showSearch, setShowSearch] = useState(false);
   const [showDropdown, setShowDropdown] = useState(false);
-  const { getTotalCartItems, searchTerm, setSearchTerm, user, setUser } = useContext(StoreContext);
+  const { getTotalCartItems, searchTerm, setSearchTerm, user, logout: signOut, setShowLogin } = useContext(StoreContext);
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const searchRef = useRef(null);
@@ -24,9 +25,14 @@ const Navbar = ({ setShowLogin }) => {
   };
 
   const logout = () => {
-    setUser(null);
+    signOut();
     setShowDropdown(false);
     navigate('/');
+  };
+
+  const go = (path) => {
+    setShowDropdown(false);
+    navigate(path);
   };
 
   return (
@@ -72,10 +78,22 @@ const Navbar = ({ setShowLogin }) => {
               <ul className="nav-profile-dropdown">
                 <li className='dropdown-name'>Hi, {user.name.split(' ')[0]}</li>
                 <hr />
-                <li onClick={() => { setShowDropdown(false); navigate('/myorders'); }}>
+                <li onClick={() => go('/myorders')}>
                   <img src={foodAssets.bag_icon} alt="" /><p>Orders</p>
                 </li>
                 <hr />
+                <li onClick={() => go('/favorites')}>
+                  <HeartIcon /><p>Favourites</p>
+                </li>
+                <hr />
+                {user.role === 'admin' && (
+                  <>
+                    <li onClick={() => go('/admin')}>
+                      <span className='dropdown-admin-icon'>⚙</span><p>Admin panel</p>
+                    </li>
+                    <hr />
+                  </>
+                )}
                 <li onClick={logout}>
                   <img src={foodAssets.logout_icon} alt="" /><p>Logout</p>
                 </li>
