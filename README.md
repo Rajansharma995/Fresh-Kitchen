@@ -1,5 +1,13 @@
 # 🍽️ Fresh Kitchen
 
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![React Router](https://img.shields.io/badge/React_Router-6-CA4245?logo=reactrouter&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?logo=javascript&logoColor=black)
+![CSS](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
+[![Deployed on Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?logo=vercel&logoColor=white)](https://fresh-kitchens.vercel.app)
+![Last commit](https://img.shields.io/github/last-commit/Rajansharma995/Fresh-Kitchen)
+
 A responsive food-ordering web app built with **React 18**, **React Router 6** and **Vite**. Browse dishes, filter by category, search, add to cart, apply promo codes and place an order.
 
 **🔗 Live demo:** https://fresh-kitchens.vercel.app
